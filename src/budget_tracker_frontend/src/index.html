@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Budget Tracker</title>
+    <link rel="stylesheet" href="style.css"> <!-- Link CSS (handled by Webpack) -->
+</head>
+<body>
+    <header>
+        <h1>Personal Budget Tracker</h1>
+        <nav>
+            <button id="loginBtn">Login with Internet Identity</button>
+            <span id="userInfo" style="display: none;">
+                Welcome, <span id="username"></span> (<span id="userRole"></span>) - <span id="userPrincipal"></span>
+                <button id="logoutBtn">Logout</button>
+            </span>
+            <button id="themeToggleBtn">Toggle Theme</button>
+        </nav>
+    </header>
+
+    <main id="app" style="display: none;"> <!-- Hide main content until logged in -->
+        <section id="dashboard">
+            <h2>Dashboard</h2>
+            <div id="budgetSummary">
+                <h3>Budget Summary (Current Month)</h3>
+                <!-- Budget summary items will be loaded here -->
+            </div>
+            <div id="charts">
+                <h3>Spending Visualizations</h3>
+                <canvas id="categoryChart"></canvas>
+                <!-- Add more canvas elements for other charts if needed -->
+            </div>
+        </section>
+
+        <section id="transactions">
+            <h2>Transactions</h2>
+            <div id="transactionFilters">
+                <h3>Filter Transactions</h3>
+                <label>Start Date: <input type="date" id="filterStartDate"></label>
+                <label>End Date: <input type="date" id="filterEndDate"></label>
+                <label>Min Amount: <input type="number" id="filterMinAmount"></label>
+                <label>Max Amount: <input type="number" id="filterMaxAmount"></label>
+                <label>Category: <input type="text" id="filterCategory"></label>
+                <label>Payment Method: <input type="text" id="filterPaymentMethod"></label>
+                <button id="applyFiltersBtn">Apply Filters</button>
+                <button id="clearFiltersBtn">Clear Filters</button>
+            </div>
+            <button id="addTransactionBtn">Add New Transaction</button>
+            <div id="transactionList">
+                <!-- Transactions will be loaded here -->
+            </div>
+        </section>
+
+        <section id="adminPanel" style="display: none;"> <!-- Show only for Admin -->
+            <h2>Admin Panel</h2>
+            <div id="manageBudgets">
+                <h3>Manage Budgets</h3>
+                <form id="budgetForm">
+                    <label>Category: <input type="text" id="budgetCategory" required></label>
+                    <label>Monthly Amount: <input type="number" id="budgetAmount" min="0" required></label>
+                    <button type="submit">Set/Update Budget</button>
+                </form>
+                <div id="budgetList">
+                    <!-- Budgets will be loaded here -->
+                </div>
+            </div>
+            <div id="manageUsers">
+                <h3>Manage Users</h3>
+                <button id="inviteUserBtn">Generate Invite Link</button>
+                <div id="inviteLinkDisplay" style="display: none;">
+                    Invite Link (Share with new Editor): <br>
+                    <code id="inviteLink"></code>
+                </div>
+                <h4>Registered Users:</h4>
+                <ul id="userList">
+                    <!-- User list will be loaded here -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- Modals/Forms for Add/Edit -->
+        <div id="transactionModal" class="modal" style="display: none;">
+            <form id="transactionForm">
+                <h3>Add/Edit Transaction</h3>
+                <input type="hidden" id="transactionId"> <!-- Hidden field for editing -->
+                <label>Date: <input type="date" id="transactionDate" required></label>
+                <label>Amount: <input type="number" id="transactionAmount" step="0.01" required placeholder="Positive for income, negative for expense"></label>
+                <label>Category: <input type="text" id="transactionCategory" required></label>
+                <label>Payment Method: <input type="text" id="transactionPaymentMethod" required></label>
+                <label>Notes (Optional): <textarea id="transactionNotes"></textarea></label>
+                <button type="submit">Save Transaction</button>
+                <button type="button" id="closeTransactionModalBtn">Cancel</button>
+            </form>
+        </div>
+
+         <div id="acceptInviteModal" class="modal" style="display: none;">
+            <form id="acceptInviteForm">
+                <h3>Accept Invite</h3>
+                <p>You've been invited to join as an Editor. Please choose a username.</p>
+                <input type="hidden" id="inviteToken">
+                <label>Username: <input type="text" id="inviteUsername" minlength="3" required></label>
+                <button type="submit">Register</button>
+                 <p id="inviteError" class="error-message" style="display:none;"></p>
+            </form>
+        </div>
+
+    </main>
+
+    <div id="loader" style="display: none;">Loading...</div>
+    <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+    <!-- Include bundled JavaScript (handled by Webpack) -->
+    <!-- <script type="module" src="main.ts"></script> -->
+</body>
+</html>
